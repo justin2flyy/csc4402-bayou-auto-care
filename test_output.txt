@@ -1,0 +1,107 @@
+======================================================================
+PART A - TEST QUERIES
+======================================================================
+
+Q1: Top 10 customers by lifetime amount paid (customer -> vehicle -> work_order -> invoice -> payment)
+(10 rows)
++-------------+------------------+----------+--------+------------+
+| customer_id | customer         | vehicles | visits | total_paid |
++-------------+------------------+----------+--------+------------+
+|          60 | Darnell White    |        3 |     27 |    9261.02 |
+|         124 | Barbara Comeaux  |        3 |     23 |    9115.56 |
+|          98 | Marcus Smith     |        3 |     26 |    8812.86 |
+|         151 | Mary Brown       |        2 |     27 |     8650.5 |
+|          23 | Michael Hall     |        3 |     28 |    7700.79 |
+|         116 | John Scott       |        2 |     17 |    7180.03 |
+|          70 | Thomas Arceneaux |        2 |     16 |    7142.66 |
+|          19 | Darnell Fontenot |        2 |     24 |    6924.13 |
+|          67 | Priya Davis      |        2 |     16 |     6885.3 |
+|         126 | John Brown       |        3 |     27 |    6844.36 |
++-------------+------------------+----------+--------+------------+
+
+Q2: Mechanic productivity in 2026 - jobs, billed labor hours, labor revenue, certifications held
+(8 rows)
++----------------+------+-------------+---------------+-------+
+| mechanic       | jobs | labor_hours | labor_revenue | certs |
++----------------+------+-------------+---------------+-------+
+| Mike Comeaux   |  247 |       205.8 |      18524.67 |     3 |
+| Luis Ortega    |  228 |       192.2 |      17819.82 |     5 |
+| Carl Richard   |  217 |       185.6 |      16698.47 |     5 |
+| Tasha Williams |  225 |       181.6 |      16621.34 |     4 |
+| Omar Haddad    |  227 |       186.5 |      16525.85 |     4 |
+| Shawn Guidry   |  210 |       171.6 |      15520.03 |     2 |
+| Jake Landry    |  219 |       178.0 |      15416.51 |     5 |
+| Dwayne Batiste |  215 |       171.1 |      15346.45 |     4 |
++----------------+------+-------------+---------------+-------+
+
+Q3: Parts at or below reorder level, with supplier to call and suggested order quantity
+(8 rows)
++-------------+-------------------------------+----------+---------------+-----------------+----------------------------+----------------+
+| part_number | part                          | in_stock | reorder_level | suggested_order | supplier                   | supplier_phone |
++-------------+-------------------------------+----------+---------------+-----------------+----------------------------+----------------+
+| HL-9005     | Headlight Bulb 9005           |        2 |            15 |              43 | Acadiana Electrical Supply | 337-555-0108   |
+| BAT-H6      | Battery Group H6 AGM          |        1 |             4 |              11 | Acadiana Electrical Supply | 337-555-0108   |
+| CAF-500     | Cabin Air Filter              |        6 |            15 |              39 | Delta Fluids & Filters     | 504-555-0162   |
+| OIL-5W30    | 5W-30 Conventional Oil (qt)   |       27 |            60 |             153 | Delta Fluids & Filters     | 504-555-0162   |
+| BAT-24F     | Battery Group 24F             |        3 |             5 |              12 | Acadiana Electrical Supply | 337-555-0108   |
+| OIL-SYN     | 0W-20 Full Synthetic Oil (qt) |       40 |            60 |             140 | Delta Fluids & Filters     | 504-555-0162   |
+| WP-300      | Water Pump Assembly           |        2 |             3 |               7 | Capitol City Distributors  | 225-555-0177   |
+| ROT-200     | Brake Rotor - Standard        |        8 |             8 |              16 | Southern Brake & Chassis   | 985-555-0193   |
++-------------+-------------------------------+----------+---------------+-----------------+----------------------------+----------------+
+
+Q4: Unpaid / partially paid invoices (accounts receivable), oldest first
+(13 rows)
++------------+------------+------------------+--------------+---------+-------------+-------------+------------------+
+| invoice_id | issue_date | customer         | phone        | total   | amount_paid | balance_due | days_outstanding |
++------------+------------+------------------+--------------+---------+-------------+-------------+------------------+
+|       1913 | 2026-10-16 | Sarah Davis      | 225-245-6580 | 1268.04 |         0.0 |     1268.04 |               44 |
+|       1922 | 2026-10-20 | Elizabeth King   | 225-282-2399 |  264.34 |         0.0 |      264.34 |               40 |
+|       1924 | 2026-10-20 | Jessica Miller   | 225-294-9280 |  469.78 |         0.0 |      469.78 |               40 |
+|       1934 | 2026-10-25 | Thomas Arceneaux | 225-642-6053 | 1141.67 |      570.84 |      570.83 |               35 |
+|       1935 | 2026-10-26 | John Brown       | 225-784-1788 |   92.46 |         0.0 |       92.46 |               34 |
+|       1941 | 2026-10-27 | James Nguyen     | 225-542-5455 |   88.08 |       44.04 |       44.04 |               33 |
+|       1947 | 2026-10-29 | John Patel       | 225-896-5669 |  139.97 |         0.0 |      139.97 |               31 |
+|       1952 | 2026-11-03 | Minh Wright      | 225-387-8829 |   88.08 |         0.0 |       88.08 |               26 |
+|       1958 | 2026-11-03 | Matthew Johnson  | 225-306-9045 |  427.16 |      213.58 |      213.58 |               26 |
+|       1988 | 2026-11-15 | Trey Arceneaux   | 225-891-2623 |  139.98 |       69.99 |       69.99 |               14 |
+|       2003 | 2026-11-20 | Jessica Miller   | 225-294-9280 |  506.96 |      253.48 |      253.48 |                9 |
+|       2009 | 2026-11-23 | Tiana Davis      | 225-819-2915 |   29.99 |         0.0 |       29.99 |                6 |
+|       2019 | 2026-11-28 | Susan Miller     | 225-268-3585 |  247.96 |      123.98 |      123.98 |                1 |
++------------+------------+------------------+--------------+---------+-------------+-------------+------------------+
+
+Q5: Revenue by service category in 2026, with each category's share of labor revenue
+(8 rows)
++-------------+-----------------+---------------+-----------+----------------+
+| category    | times_performed | labor_revenue | avg_hours | pct_of_revenue |
++-------------+-----------------+---------------+-----------+----------------+
+| Maintenance |             706 |      35207.94 |      0.51 |           26.6 |
+| Brakes      |             233 |      29659.67 |      1.39 |           22.4 |
+| Engine      |             100 |       15453.0 |      1.45 |           11.7 |
+| Suspension  |              94 |      14304.06 |      1.44 |           10.8 |
+| Electrical  |             152 |      12036.48 |      0.89 |            9.1 |
+| Diagnostics |             196 |      11075.06 |      0.91 |            8.4 |
+| Tires       |             222 |       9171.78 |      0.65 |            6.9 |
+| HVAC        |              85 |       5565.15 |      0.63 |            4.2 |
++-------------+-----------------+---------------+-----------+----------------+
+
+======================================================================
+PART B - CONSTRAINT TESTS (each statement SHOULD be rejected)
+======================================================================
+[OK] Reject a vehicle whose owner does not exist (FOREIGN KEY)
+     PASS - rejected: FOREIGN KEY constraint failed
+[OK] Reject a duplicate VIN (UNIQUE)
+     PASS - rejected: UNIQUE constraint failed: vehicle.vin
+[OK] Reject an invalid employee role (CHECK)
+     PASS - rejected: CHECK constraint failed: role IN ('Mechanic','Service Advisor','Manager')
+[OK] Reject assigning a Service Advisor to perform a repair (TRIGGER)
+     PASS - rejected: Assigned employee is not a mechanic
+[OK] Reject using more parts than are in stock (TRIGGER + CHECK)
+     PASS - rejected: CHECK constraint failed: quantity_in_stock >= 0
+[OK] Reject a payment larger than the balance due (TRIGGER)
+     PASS - rejected: Payment exceeds remaining invoice balance
+[OK] Reject a second invoice for the same work order (UNIQUE / 1:1)
+     PASS - rejected: UNIQUE constraint failed: invoice.work_order_id
+[OK] Reject deleting a supplier that still supplies parts (ON DELETE RESTRICT)
+     PASS - rejected: FOREIGN KEY constraint failed
+
+8/8 constraint tests passed.
